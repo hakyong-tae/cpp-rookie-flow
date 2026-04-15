@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif; background: #f0f2f8; display: flex; justify-content: center; padding: 40px 20px; }
+  .container { width: 700px; }
+
+  /* 헤더 */
+  .header { background: linear-gradient(135deg, #1a1a2e 0%, #3a2060 100%); border-radius: 16px; padding: 28px 32px; margin-bottom: 20px; color: white; }
+  .header-top { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+  .header-icon { font-size: 32px; }
+  .header-title { font-size: 22px; font-weight: 800; letter-spacing: -0.5px; }
+  .header-sub { font-size: 13px; opacity: 0.7; margin-top: 2px; }
+  .tier-row { display: flex; gap: 10px; }
+  .tier-badge { flex: 1; background: rgba(255,255,255,0.12); border-radius: 10px; padding: 10px 14px; }
+  .tier-name { font-size: 13px; font-weight: 700; margin-bottom: 3px; }
+  .tier-rookie { color: #74c0fc; }
+  .tier-elite { color: #ffd43b; }
+  .tier-legend { color: #ff8787; }
+  .tier-desc { font-size: 11px; opacity: 0.75; line-height: 1.5; }
+
+  /* 플로우 */
+  h2.flow-title { text-align: center; color: #2c2c54; font-size: 15px; font-weight: 700; margin: 24px 0 16px; letter-spacing: -0.3px; text-transform: uppercase; letter-spacing: 1px; }
+
+  .step { background: white; border-radius: 14px; padding: 20px 24px; margin-bottom: 6px; box-shadow: 0 2px 10px rgba(0,0,0,0.06); }
+  .step-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.4px; margin-bottom: 5px; }
+  .step-title { font-size: 16px; font-weight: 700; color: #1a1a2e; margin-bottom: 10px; }
+  .step-desc { font-size: 13px; color: #555; line-height: 1.7; }
+
+  .step-1 { border-left: 5px solid #4A90D9; }
+  .step-1 .step-label { color: #4A90D9; }
+  .step-2 { border-left: 5px solid #7B5EA7; }
+  .step-2 .step-label { color: #7B5EA7; }
+  .step-3 { border-left: 5px solid #27AE60; }
+  .step-3 .step-label { color: #27AE60; }
+
+  .arrow { text-align: center; font-size: 20px; color: #bbb; margin: 2px 0; line-height: 1.2; }
+
+  /* 구글폼 버튼 */
+  .form-link { display: inline-flex; align-items: center; gap: 7px; background: #4A90D9; color: white; text-decoration: none; border-radius: 8px; padding: 7px 14px; font-size: 12px; font-weight: 700; margin-top: 10px; }
+  .form-link:hover { background: #357ABD; }
+
+  /* 입력 항목 */
+  .input-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .chip { background: #EBF4FF; color: #2472b3; border-radius: 20px; padding: 3px 10px; font-size: 11px; font-weight: 600; }
+
+  /* AI 평가 기준 */
+  .criteria-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 10px 0; }
+  .criteria-item { background: #f4f0fa; border-radius: 8px; padding: 7px 11px; font-size: 12px; color: #3d2278; display: flex; justify-content: space-between; align-items: center; }
+  .criteria-item .pct { font-weight: 800; color: #7B5EA7; }
+  .criteria-full { grid-column: span 2; }
+
+  .threshold { background: #fff8e1; border: 1.5px solid #f0c040; border-radius: 8px; padding: 9px 14px; font-size: 13px; font-weight: 700; color: #7d5a00; margin-top: 8px; }
+
+  .agent-badge { display: inline-flex; align-items: center; gap: 5px; background: #ede7f6; color: #5e35b1; border-radius: 20px; padding: 3px 12px; font-size: 11px; font-weight: 700; margin-bottom: 10px; }
+
+  /* 분기 박스 */
+  .branch { display: flex; gap: 10px; margin-top: 12px; }
+  .branch-box { flex: 1; border-radius: 10px; padding: 13px 15px; font-size: 12.5px; line-height: 1.6; }
+  .branch-pass { background: #eafaf1; border: 1.5px solid #27AE60; }
+  .branch-fail { background: #fdf2f2; border: 1.5px solid #E74C3C; }
+  .branch-title { font-weight: 700; font-size: 13px; margin-bottom: 5px; }
+  .pass-title { color: #1e8449; }
+  .fail-title { color: #c0392b; }
+  .branch-desc { font-size: 12px; color: #555; line-height: 1.6; }
+
+  /* 관련 링크 */
+  .links { background: white; border-radius: 14px; padding: 18px 24px; margin-top: 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.06); }
+  .links h3 { font-size: 13px; font-weight: 700; color: #888; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 12px; }
+  .link-list { display: flex; flex-direction: column; gap: 7px; }
+  .link-item { display: flex; align-items: center; gap: 8px; font-size: 13px; color: #4A90D9; text-decoration: none; }
+  .link-item:hover { text-decoration: underline; }
+  .link-icon { font-size: 14px; width: 20px; text-align: center; }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- 헤더: CPP 프로그램 소개 -->
+  <div class="header">
+    <div class="header-top">
+      <div class="header-icon">🎮</div>
+      <div>
+        <div class="header-title">CPP — Creator Partners Program</div>
+        <div class="header-sub">Verse8 크리에이터 파트너 선정 및 지원 프로그램</div>
+      </div>
+    </div>
+    <div class="tier-row">
+      <div class="tier-badge">
+        <div class="tier-name tier-rookie">🟦 Rookie</div>
+        <div class="tier-desc">Top100 + 도전 신청 크리에이터<br>크레딧 $60 지급 · SNS 하이라이트</div>
+      </div>
+      <div class="tier-badge">
+        <div class="tier-name tier-elite">🟨 Elite</div>
+        <div class="tier-desc">유료화 가능성 있는 Rising Creator<br>크레딧 $120 · IAP · 광고 지원</div>
+      </div>
+      <div class="tier-badge">
+        <div class="tier-name tier-legend">🟥 Legend</div>
+        <div class="tier-desc">유료화 성공 또는 전략적 파트너<br>크레딧 $240 · 최우선 지원</div>
+      </div>
+    </div>
+  </div>
+
+  <h2 class="flow-title">📋 Rookie 선정 절차</h2>
+
+  <!-- STEP 1 -->
+  <div class="step step-1">
+    <div class="step-label">Step 1</div>
+    <div class="step-title">📝 지원폼 제출</div>
+    <div class="step-desc">크리에이터가 아래 Google Form으로 직접 신청합니다.</div>
+    <div class="input-chips">
+      <span class="chip">이메일</span>
+      <span class="chip">Verse8 ID</span>
+      <span class="chip">Twitter</span>
+      <span class="chip">Discord</span>
+      <span class="chip">게임 링크</span>
+      <span class="chip">지원 동기</span>
+    </div>
+    <a class="form-link" href="https://forms.gle/MgBFAh1q5NMxU4QK9" target="_blank">
+      📋 지원폼 바로가기 · forms.gle/MgBFAh1q5NMxU4QK9
+    </a>
+  </div>
+
+  <div class="arrow">↓</div>
+
+  <!-- STEP 2 -->
+  <div class="step step-2">
+    <div class="step-label">Step 2</div>
+    <div class="step-title">🤖 AI 봇 자동 1차 심사</div>
+    <div class="agent-badge">⚙️ CPP Review Agent (자동 처리)</div>
+    <div class="step-desc">Google Sheets 자동 수집 → GitLab에서 게임 코드 fetch → Claude AI가 5개 카테고리 19개 항목 채점</div>
+
+    <div class="criteria-grid" style="margin-top:12px;">
+      <div class="criteria-item"><span>Core Loop &amp; Retention</span><span class="pct">30%</span></div>
+      <div class="criteria-item"><span>Gameplay Completeness</span><span class="pct">25%</span></div>
+      <div class="criteria-item"><span>Monetization Potential</span><span class="pct">20%</span></div>
+      <div class="criteria-item"><span>UX &amp; Polish</span><span class="pct">15%</span></div>
+      <div class="criteria-item criteria-full"><span>Technical Stability</span><span class="pct">10%</span></div>
+    </div>
+
+    <div class="threshold">✅ 합격 기준 &nbsp;|&nbsp; 종합 7.0점 이상 &nbsp;+&nbsp; 최소 플레이타임 3분 이상</div>
+
+    <div class="branch">
+      <div class="branch-box branch-pass">
+        <div class="branch-title pass-title">✅ AI Pass (7.0점 이상)</div>
+        <div class="branch-desc">담당자에게 Slack 자동 알림 발송<br>→ Step 3 Final Review 진행</div>
+      </div>
+      <div class="branch-box branch-fail">
+        <div class="branch-title fail-title">❌ AI Fail (7.0점 미만)</div>
+        <div class="branch-desc">지원자에게 피드백 이메일 자동 발송<br>→ 심사 종료</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="arrow">↓ (AI Pass 항목만)</div>
+
+  <!-- STEP 3 -->
+  <div class="step step-3">
+    <div class="step-label">Step 3</div>
+    <div class="step-title">👤 담당자 Final Review</div>
+    <div class="agent-badge" style="background:#e8f8f0; color:#1e6e42;">✅ Agent Review = Pass 항목만 검토</div>
+    <div class="step-desc">Notion CPP 심사 DB에서 Pass 항목 확인 → AI 점수 + 분석 리포트 검토 → 직접 게임 플레이 (선택)</div>
+
+    <div class="branch">
+      <div class="branch-box branch-pass">
+        <div class="branch-title pass-title">✅ Final Pass</div>
+        <div class="branch-desc">Discord Rookie 롤 자동 지급<br>+ 채널 공지<br>+ 합격 이메일 자동 발송</div>
+      </div>
+      <div class="branch-box branch-fail">
+        <div class="branch-title fail-title">❌ Final Fail</div>
+        <div class="branch-desc">리뷰어 코멘트 포함<br>불합격 이메일 자동 발송</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 관련 링크 -->
+  <div class="links">
+    <h3>🔗 관련 링크</h3>
+    <div class="link-list">
+      <a class="link-item" href="https://forms.gle/MgBFAh1q5NMxU4QK9" target="_blank">
+        <span class="link-icon">📋</span> Rookie 지원폼 · forms.gle/MgBFAh1q5NMxU4QK9
+      </a>
+      <a class="link-item" href="https://docs.google.com/spreadsheets/d/1teySZkXKGpIm1vPjwdSqijTcTIq12ElPg71PCcDf_hQ/edit?usp=sharing" target="_blank">
+        <span class="link-icon">📊</span> CPP 지원 응답 시트 (Google Sheets)
+      </a>
+      <a class="link-item" href="https://www.notion.so/planetarium/CPP-Review-Agent-32ced889905f81abab3df2a47b49f8cd" target="_blank">
+        <span class="link-icon">🤖</span> CPP Review Agent 프로젝트 문서 (Notion)
+      </a>
+      <a class="link-item" href="https://www.notion.so/planetarium/AI-Evaluation-Criteria-341ed889905f818b8ee0d792712c54d1" target="_blank">
+        <span class="link-icon">📏</span> AI 심사 평가 기준 (Notion)
+      </a>
+      <a class="link-item" href="https://planetarium.notion.site/Verse8-CPP-Creator-Partner-Program-EXT-2e0ed889905f8097b759d6364dccd120?pvs=74" target="_blank">
+        <span class="link-icon">🌐</span> CPP 외부 공개 문서
+      </a>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
